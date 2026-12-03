@@ -36,6 +36,12 @@ expediting the amount of time it takes for a submission to be reviewed.
 > [!NOTE]
 > In case you're pinning the action to a commit hash, you'll need to update the hash frequently to get the latest features & bug fixes. Therefore, it is **highly** recommended to setup dependabot auto-updates for your repository. Check out [keeping your actions up to date with Dependabot][dependabot-setup-guide] for guidance on how to do this. (Yes, it also supports updating actions pinned to a commit hash!)
 
+This fork's `pinned/v2-dcc-mcp` branch requires a Windows x86_64 runner with
+PowerShell (`pwsh`). It downloads a pinned Windows x86_64 Komac executable and
+verifies its SHA-256 before use. The examples below reference the upstream action;
+to use this fork, replace `vedantmgoyal9/winget-releaser@main` with
+`dcc-mcp/winget-releaser@d1b420769e4f42cdaf1990aee944be5076a524ca`.
+
 ## Examples 📝
 
 <table>
@@ -162,6 +168,11 @@ jobs:
   - **Required**: ❌ (Default value: `0` - unlimited)
   - **Example**: `max-versions-to-keep: 5 # keep only the latest 5 versions`
 
+- `release-repository`: The name of the repository containing the release. It must belong to the same user or organization as the workflow repository.
+
+  - **Required**: ❌ (Default value: `${{ github.event.repository.name }}`)
+  - **Example**: `release-repository: my-release-repo`
+
 - `release-tag`: The GitHub release tag of the release you want to publish to Windows Package Manager (WinGet).
 
   - **Required**: ❌ (Default value: `${{ github.event.release.tag_name || github.ref_name }}`)
@@ -184,7 +195,7 @@ jobs:
 
 The action uses [Komac][komac-repo] under the hood to create manifests and publish them to the [Windows Package Manager Community Repository][winget-pkgs-repo] because of its unique capability to update installer URLs with respect to architecture, installer type, scope, etc.
 
-I'm grateful to [Russell Banks][russellbanks-github-profile], the creator of Komac, for creating such an amazing & wonderful winget manifest creator, which is the core of this action. Again, it is because of Komac that the action can now be used on any platform (Windows, Linux, macOS) and not just Windows (as it was before).
+I'm grateful to [Russell Banks][russellbanks-github-profile], the creator of Komac, for creating the manifest tool at the core of this action. This fork's pinned branch uses the Windows x86_64 Komac build described above.
 
 ## 🌟 Stargazers over time 👀
 
