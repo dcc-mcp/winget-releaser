@@ -23,4 +23,4 @@ Ensure you've read through the documentation so you understand the core concepts
 4. Push branch to your fork: `git push origin <some-branch-name>`
 5. Finally, create a pull request to the repository.
 6. Wait for the PR to be reviewed and merged by the maintainers.
-7. Congratulations! Your name will be shown on the README.md file :tada:
+7. Contributor acknowledgements in README.md may require a separate update.
