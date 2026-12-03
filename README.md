@@ -22,7 +22,7 @@ expediting the amount of time it takes for a submission to be reviewed.
 > At least **one** version of your package should already be present in the [Windows Package Manager Community Repository][winget-pkgs-repo].
 > The action will use that version as a base to create manifests for new versions of the package.
 
-1. You will need to create a _classic_ Personal Access Token (PAT) with `public_repo` scope. _New_ fine-grained PATs aren't supported by the action. Review https://github.com/vedantmgoyal9/winget-releaser/issues/172 for information.
+1. Use a _classic_ Personal Access Token (PAT) with `public_repo` scope for WinGet submissions. The pinned [Komac 2.16.0 documentation](https://github.com/russellbanks/Komac/blob/a887b4b1f8b252893346a94ab2e4c5213726768a/README.md#L112-L138) reports that fine-grained PATs can create manifests and commits but fail to create the pull request to `winget-pkgs`. [GitHub documents limitations](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#fine-grained-personal-access-tokens-limitations) on contributing to repositories outside the token's resource owner.
 
 2. Fork [microsoft/winget-pkgs][winget-pkgs-repo] under the same account/organization as the project's repository. If you are forking [winget-pkgs][winget-pkgs-repo] on a different account (e.g. bot/personal account), you can use the `fork-user` input to specify the username of the account where the fork is present.
 
