@@ -1,0 +1,61 @@
+name: Repository contract
+
+on:
+  push:
+    branches: [pinned/v2-dcc-mcp]
+  pull_request:
+    branches: [pinned/v2-dcc-mcp]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  action-metadata:
+    name: Validate action metadata
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Validate action.yml and README references
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          try:
+              import yaml
+          except ImportError:
+              print("::error::PyYAML is unavailable; pin a runner image with PyYAML preinstalled.")
+              sys.exit(1)
+
+          root = Path.cwd()
+          action = yaml.safe_load((root / "action.yml").read_text(encoding="utf-8"))
+          readme = (root / "README.md").read_text(encoding="utf-8")
+
+          assert action["runs"]["using"] == "composite", "action.yml must stay composite"
+          assert action["inputs"]["identifier"]["required"] is True
+          assert set(action["inputs"]) <= set(re.findall(r"^- `([a-z-]+)`:", readme, re.M)), \
+              "every action input must be documented in README.md"
+
+          required_headings = (
+              "# WinGet Releaser (GitHub Action)",
+              "## Getting Started",
+              "## Examples",
+              "## Configuration Options",
+              "## Contributors",
+          )
+          for heading in required_headings:
+              assert heading in readme, f"missing README heading: {heading}"
+
+          assert "dccmcp install --dcc-type <dcc> --execute --json" in readme
+          assert "dcc-mcp" in readme
+
+          for path in re.findall(r"]\(([^)]+)\)", readme):
+              if path.startswith(("http://", "https://", "#", "mailto:")):
+                  continue
+              assert (root / path).exists(), f"broken README link: {path}"
+          PY
