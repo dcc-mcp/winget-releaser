@@ -1,4 +1,4 @@
-<h1> <img src="https://github.com/vedantmgoyal9/winget-releaser/blob/main/.github/github-actions-logo.png" width="32" height="32" alt="Logo" /> WinGet Releaser (GitHub Action) </h1>
+# WinGet Releaser (GitHub Action)
 
 ![GitHub contributors (via allcontributors.org)][github-all-contributors-badge]
 ![GitHub issues][github-issues-badge]
@@ -16,7 +16,24 @@ Creating manifests and pull requests for every release of your application can b
 WinGet Releaser allows you to automate this process, with pull requests that are trusted amongst the community, often
 expediting the amount of time it takes for a submission to be reviewed.
 
-## Getting Started 🚀
+This repository is a GitHub Action, not a DCC-MCP adapter. The `dccmcp` CLI is
+the standard front door for DCC adapter setup; WinGet manifest publishing stays
+in this workflow. Use the CLI only when the same machine also runs DCC adapters.
+Install an official build from the [DCC-MCP CLI repository](https://github.com/dcc-mcp/dcc-mcp-cli)
+after reviewing its verification instructions, then enable an adapter in
+plan-then-execute mode:
+
+```bash
+dccmcp install --dcc-type <dcc> --json
+dccmcp install --dcc-type <dcc> --execute --json
+dccmcp list
+```
+
+`dcc-mcp` remains a compatibility alias. Review the returned plan before
+execution. For this action, continue with the workflow examples below and pin
+the action to a reviewed commit.
+
+## Getting Started
 
 > [!IMPORTANT]
 > At least **one** version of your package should already be present in the [Windows Package Manager Community Repository][winget-pkgs-repo].
@@ -42,7 +59,7 @@ verifies its SHA-256 before use. The examples below reference the upstream actio
 to use this fork, replace `vedantmgoyal9/winget-releaser@main` with
 `dcc-mcp/winget-releaser@d1b420769e4f42cdaf1990aee944be5076a524ca`.
 
-## Examples 📝
+## Examples
 
 <table>
 <tr>
@@ -145,7 +162,7 @@ jobs:
 </tr>
 </table>
 
-## Configuration Options ⚒️
+## Configuration Options
 
 - `identifier`: The package identifier of the package to be updated in the [WinGet Community Repository][winget-pkgs-repo].
 
@@ -191,19 +208,19 @@ jobs:
   - **Required**: ❌ (Default value: `${{ github.repository_owner }} # repository owner`)
   - **Example**: `fork-user: dotnet-winget-bot # for example purposes only`
 
-<h2> 🚀 Integrating with <a href="https://github.com/russellbanks/Komac"> <img src="https://github.com/vedantmgoyal9/winget-releaser/blob/main/.github/komac-logo.svg" height="24px" style="vertical-align:bottom" alt="Komac logo" /> </a> - Supercharging WinGet Releaser </h1>
+## Integrating with Komac
 
 The action uses [Komac][komac-repo] under the hood to create manifests and publish them to the [Windows Package Manager Community Repository][winget-pkgs-repo] because of its unique capability to update installer URLs with respect to architecture, installer type, scope, etc.
 
 I'm grateful to [Russell Banks][russellbanks-github-profile], the creator of Komac, for creating the manifest tool at the core of this action. This fork's pinned branch uses the Windows x86_64 Komac build described above.
 
-## 🌟 Stargazers over time 👀
+## Stargazers over time
 
 [![Stargazers over time](https://starchart.cc/vedantmgoyal9/winget-releaser.svg)](https://starchart.cc/vedantmgoyal9/winget-releaser)
 
-## Contributors ✨
+## Contributors
 
-Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/docs/en/emoji-key)):
+Thanks goes to these wonderful people ([contribution key](https://allcontributors.org/docs/en/emoji-key)):
 
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
 <!-- prettier-ignore-start -->
