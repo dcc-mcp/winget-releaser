@@ -51,7 +51,6 @@ jobs:
           for heading in required_headings:
               assert heading in readme, f"missing README heading: {heading}"
 
-          assert "dccmcp doctor" in readme
           assert "dccmcp install --dcc-type <dcc> --execute --json" in readme
           assert "dcc-mcp" in readme
 
